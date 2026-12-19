@@ -365,7 +365,7 @@
 					<div class="blog-entry justify-content-end">
 						<a href="https://github.com/drsshz/agentfoundry" target="_blank" rel="noopener noreferrer"
 							aria-label="View AgentFoundry on GitHub" class="block-20 zoom-effect"
-							style="background-image: url('images/agentfoundry.svg');">
+							style="background-image: url('https://raw.githubusercontent.com/drsshz/agentfoundry/master/docs/images/agentfoundry-workspace.webp');">
 						</a>
 						<div class="text mt-3 float-right d-block">
 							<h3 class="heading"><a href="https://github.com/drsshz/agentfoundry" target="_blank"
@@ -377,6 +377,13 @@
 							<p>The default model runtimes run locally. No accounts or external inference API keys.
 								One command: <code>docker compose up --build -d --wait</code>.
 								Models and resource limits are configurable through <code>.env</code>.</p>
+							<p>Prometheus and Grafana expose routing confidence, workflow and retrieval
+								latency, model loading, prefill/decode throughput, streamed-content timing
+								and API process metrics. A provisioned dashboard starts with the stack.
+								<a href="https://github.com/drsshz/agentfoundry/blob/master/docs/images/agentfoundry-grafana.webp"
+									target="_blank" rel="noopener noreferrer">Runtime dashboard</a> ·
+								<a href="https://github.com/drsshz/agentfoundry/blob/master/docs/images/agentfoundry-workspace.webp"
+									target="_blank" rel="noopener noreferrer">Coding workspace</a>.</p>
 							<p>Measured on Apple M5 Max (ARM64 Docker CPU, four inference threads):
 								warm decode throughput of 31.88 tokens/s for Mistral and 31.05 tokens/s
 								for Qwen Coder; first visible streamed content in 34.9 ms and 35.9 ms,
