@@ -370,9 +370,17 @@
 						<div class="text mt-3 float-right d-block">
 							<h3 class="heading"><a href="https://github.com/drsshz/agentfoundry" target="_blank"
 								rel="noopener noreferrer">AgentFoundry</a></h3>
-							<p>A local AI workspace that routes chat, PDF questions and coding tasks.
-								Built with FastAPI, LangGraph, Ollama, Qdrant and PostgreSQL, with
-								page citations for document answers and human approval for Aider patches.</p>
+							<p>Stateful multi-agent workflow orchestration with LangGraph: a Strands Decider 2B
+								intent selector routes requests to Mistral chat, Nomic/Qdrant PDF RAG, or
+								Qwen2.5 Coder via Aider. PostgreSQL checkpoints preserve conversations and
+								resume human-approved coding workflows.</p>
+							<p>All open-weight models run locally. No accounts or external API keys.
+								One command: <code>docker compose up --build -d --wait</code>.
+								Models and resource limits are configurable through <code>.env</code>.</p>
+							<p>M5 Max CPU benchmark: 14.50 output tokens/s and 56.89 input tokens/s
+								for Mistral document analysis.
+								<a href="https://github.com/drsshz/agentfoundry#performance-on-apple-m5-max"
+									target="_blank" rel="noopener noreferrer">Hardware, model profiles and benchmarks</a>.</p>
 						</div>
 					</div>
 				</div>
