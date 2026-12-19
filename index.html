@@ -384,10 +384,14 @@
 									target="_blank" rel="noopener noreferrer">Runtime dashboard</a> ·
 								<a href="https://github.com/drsshz/agentfoundry/blob/master/docs/images/agentfoundry-workspace.webp"
 									target="_blank" rel="noopener noreferrer">Coding workspace</a>.</p>
-							<p>Measured on Apple M5 Max (ARM64 Docker CPU, four inference threads):
-								warm decode throughput of 31.88 tokens/s for Mistral and 31.05 tokens/s
-								for Qwen Coder; first visible streamed content in 34.9 ms and 35.9 ms,
-								respectively (short serial requests).
+							<p>Benchmarked on Apple M5 Max (48 GB RAM, ARM64 Docker CPU, four inference threads).
+								Warm decode: <strong>31.29 tokens/s</strong> (Mistral) and
+								<strong>30.12 tokens/s</strong> (Qwen Coder), with first streamed content
+								in 35.8–36.3 ms (TTFT proxy). Ollama container peak: 5.30 GiB.</p>
+							<p><strong>600/600 successful requests</strong> across concurrency 1, 2 and 4.
+								Direct Ollama throughput: 14.4–15.4 requests/s for warm,
+								two-output-token requests; at concurrency 4, p95 latency was 284–286 ms.
+								Routing, retrieval and Aider are excluded from these endpoint benchmarks.
 								<a href="https://github.com/drsshz/agentfoundry#apple-m5-max-cpu-benchmarks"
 									target="_blank" rel="noopener noreferrer">Hardware, model profiles and benchmarks</a>.</p>
 						</div>
