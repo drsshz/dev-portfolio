@@ -377,9 +377,11 @@
 							<p>The default model runtimes run locally. No accounts or external inference API keys.
 								One command: <code>docker compose up --build -d --wait</code>.
 								Models and resource limits are configurable through <code>.env</code>.</p>
-							<p>Recorded ARM64 Docker CPU measurements: 14.50 output tokens/s and 56.89 input tokens/s
-								for Mistral document analysis (host chip not verified).
-								<a href="https://github.com/drsshz/agentfoundry#recorded-arm64-docker-cpu-performance"
+							<p>Measured on Apple M5 Max (ARM64 Docker CPU, four inference threads):
+								warm decode throughput of 31.88 tokens/s for Mistral and 31.05 tokens/s
+								for Qwen Coder; first visible streamed content in 34.9 ms and 35.9 ms,
+								respectively (short serial requests).
+								<a href="https://github.com/drsshz/agentfoundry#apple-m5-max-cpu-benchmarks"
 									target="_blank" rel="noopener noreferrer">Hardware, model profiles and benchmarks</a>.</p>
 						</div>
 					</div>
