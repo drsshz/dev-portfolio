@@ -374,12 +374,12 @@
 								intent selector routes requests to Mistral chat, Nomic/Qdrant PDF RAG, or
 								Qwen2.5 Coder via Aider. PostgreSQL checkpoints preserve conversations and
 								resume human-approved coding workflows.</p>
-							<p>All open-weight models run locally. No accounts or external API keys.
+							<p>The default model runtimes run locally. No accounts or external inference API keys.
 								One command: <code>docker compose up --build -d --wait</code>.
 								Models and resource limits are configurable through <code>.env</code>.</p>
-							<p>M5 Max CPU benchmark: 14.50 output tokens/s and 56.89 input tokens/s
-								for Mistral document analysis.
-								<a href="https://github.com/drsshz/agentfoundry#performance-on-apple-m5-max"
+							<p>Recorded ARM64 Docker CPU measurements: 14.50 output tokens/s and 56.89 input tokens/s
+								for Mistral document analysis (host chip not verified).
+								<a href="https://github.com/drsshz/agentfoundry#recorded-arm64-docker-cpu-performance"
 									target="_blank" rel="noopener noreferrer">Hardware, model profiles and benchmarks</a>.</p>
 						</div>
 					</div>
