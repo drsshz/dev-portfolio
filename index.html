@@ -117,6 +117,24 @@
  .portfolio-case { border:1px solid #333; background:#1a1a1a; border-radius:6px; padding:24px; margin-bottom:24px; }
  .portfolio-case h3 { font-size:1.25rem; color:#fff; }
  .portfolio-case .case-label { color:#ffbd39; font-size:.85rem; font-weight:600; }
+
+ .featured-projects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:0 0 42px; }
+ .featured-project { display:flex; flex-direction:column; min-width:0; border:1px solid #3b3b3b; border-radius:12px; background:#1a1a1a; overflow:hidden; }
+ .featured-project .project-visual { display:block; background:#111827; }
+ .featured-project .project-visual img { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; }
+ .featured-project .project-body { display:flex; flex-direction:column; flex:1; padding:24px; }
+ .featured-project h3 { font-size:1.55rem; margin:0 0 5px; }
+ .featured-project h3 a { color:#fff; }
+ .featured-project .project-subtitle { color:#ffbd39; font-weight:600; font-size:.9rem; margin-bottom:12px; }
+ .featured-project .project-summary { color:#ddd; line-height:1.65; }
+ .featured-project .project-tech { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:4px 0 18px; padding:0; }
+ .featured-project .project-tech li { color:#ddd; font-size:.78rem; border:1px solid #555; padding:3px 8px; border-radius:5px; }
+ .featured-project .project-evidence { border-top:1px solid #3b3b3b; padding-top:14px; margin-bottom:18px; color:#ccc; font-size:.9rem; line-height:1.6; }
+ .featured-project .project-evidence strong { color:#fff; }
+ .featured-project .project-links { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:auto; }
+ .featured-project .project-links a:not(.btn) { color:#ffbd39; text-decoration:underline; text-underline-offset:3px; }
+ .featured-project a:focus-visible { outline:2px solid #ffbd39; outline-offset:3px; }
+ @media(max-width:767px){.featured-projects{grid-template-columns:1fr;gap:18px}.featured-project .project-body{padding:18px}}
  .resume-wrap li { margin-bottom:8px; }
  .contact-info a { overflow-wrap:anywhere; }
  #typing-animation { white-space:normal; animation:none; font-size:clamp(20px,3vw,28px); }
@@ -300,7 +318,7 @@
 			<br>
 
 			<div class="row">
-<div class="col-md-6"><div class="resume-wrap ftco-animate"><span class="date">Apr 2026 – Present</span><h2>Senior Machine Learning Engineer</h2><span class="position">Canva Germany GmbH</span><ul class="mt-4"><li>Designed and owned end-to-end production data pipelines for generative AI workflows, including ingestion, transformation, validation, delivery and monitoring.</li><li>Implemented resilient HTTP/RPC integrations with rate limiting, bounded retries/backoff and partial-failure handling.</li><li>Scaled multi-stage workloads on Kubernetes JobSets using Ray and sharded parallel workers.</li><li>Deployed self-hosted LLMs with vLLM and integrated third-party model APIs for online and batch inference, balancing throughput, reliability and cost.</li><li>Built scheduled Snowflake/dbt pipelines for user-data analytics and compliance.</li></ul></div></div>
+<div class="col-md-6"><div class="resume-wrap ftco-animate"><span class="date">Apr 2026 – Dec 2026</span><h2>Senior Machine Learning Engineer</h2><span class="position">Canva Germany GmbH</span><ul class="mt-4"><li>Designed and owned end-to-end production data pipelines for generative AI workflows, including ingestion, transformation, validation, delivery and monitoring.</li><li>Implemented resilient HTTP/RPC integrations with rate limiting, bounded retries/backoff and partial-failure handling.</li><li>Scaled multi-stage workloads on Kubernetes JobSets using Ray and sharded parallel workers.</li><li>Deployed self-hosted LLMs with vLLM and integrated third-party model APIs for online and batch inference, balancing throughput, reliability and cost.</li><li>Built scheduled Snowflake/dbt pipelines for user-data analytics and compliance.</li></ul></div></div>
 <div class="col-md-6"><div class="resume-wrap ftco-animate"><span class="date">Apr 2025 – Mar 2026</span><h2>Staff Software Engineer</h2><span class="position">FMC Group (Employer of Record for Torc Robotics Inc.)</span><ul class="mt-4"><li>Owned the data-as-a-product lifecycle for multi-petabyte driving datasets used by ML, simulation and product teams.</li><li>Developed distributed Python services and pipelines using AWS Batch, Step Functions, Lambda, ECS/EKS, S3 and Ray/Daft.</li><li>Designed dataset APIs, data-lake models, schema validation, monitoring and reproducible deployments.</li></ul></div></div>
 <div class="col-md-6"><div class="resume-wrap ftco-animate"><span class="date">Oct 2022 – Mar 2025</span><h2>Staff Software Engineer</h2><span class="position">Torc EU GmbH, Stuttgart</span><ul class="mt-4"><li>Mined driving, perception and motion datasets using PCA, t-SNE, clustering and pattern discovery.</li><li>Built Python tooling and dbt/SQL models for scenes, trajectories and annotations; supported offline Perceive–Predict–Plan evaluation.</li><li>Investigated slow Athena queries, built a historical-run metadata audit table and redesigned high-cardinality partitioning around common access patterns.</li><li>Engineered containerised AWS ETL workflows with Step Functions, ECS/EKS, Terraform and CI/CD.</li></ul></div></div>
 <div class="col-md-6"><div class="resume-wrap ftco-animate"><span class="date">Apr 2019 – Sep 2022</span><h2>Development Engineer — Computer Vision</h2><span class="position">Robert Bosch GmbH, Leonberg</span><ul class="mt-4"><li>Developed camera ISP/HDR exposure-control algorithms for autonomous driving, mitigating motion blur and LED flicker.</li><li>Built Python/OpenCV/YOLO and embedded C++/CUDA components for vision and image processing.</li><li>Co-invented a patented distributed image-quality optimisation framework; applied PSO, CMA-ES, Nelder–Mead, Bayesian optimisation, Hyperband and BOHB.</li></ul></div></div>
@@ -355,48 +373,41 @@
 					<p>Selected public engineering projects and professional case studies.</p>
 				</div>
 			</div>
-			<h3 class="mb-4">Engineering case studies</h3><div class="row"><div class="col-md-6 d-flex"><article class="portfolio-case w-100"><p class="case-label">Canva · Production AI</p><h3>Distributed generative-AI pipelines</h3><p>Built end-to-end processing and inference workflows using resilient service integrations, Kubernetes JobSets, Ray and vLLM. Focused on operational reliability, throughput and cost.</p></article></div>
+			<h3 class="mt-4 mb-4">Featured AI &amp; distributed systems projects</h3>
+<div class="featured-projects">
+  <article class="featured-project" id="agentfoundry">
+    <a class="project-visual" href="https://github.com/drsshz/agentfoundry" target="_blank" rel="noopener noreferrer">
+      <img src="https://raw.githubusercontent.com/drsshz/agentfoundry/master/docs/images/agentfoundry-workspace.webp" alt="AgentFoundry coding workspace with proposed changes awaiting human review" loading="lazy" decoding="async">
+    </a>
+    <div class="project-body">
+      <h3><a href="https://github.com/drsshz/agentfoundry" target="_blank" rel="noopener noreferrer">AgentFoundry</a></h3>
+      <p class="project-subtitle">Stateful agent orchestration &amp; local AI workspace</p>
+      <p class="project-summary">Built a full-stack AI workspace that routes requests to chat, page-cited PDF RAG and coding agents. LangGraph and PostgreSQL preserve workflow state; human approvals and isolated patch review control code changes. Local inference needs no external API keys.</p>
+      <ul class="project-tech" aria-label="AgentFoundry technologies"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>PostgreSQL</li><li>Qdrant</li><li>Ollama</li><li>Docker</li><li>Prometheus/Grafana</li></ul>
+      <p class="project-evidence"><strong>Validated locally:</strong> ARM64 Docker CPU, durable approval/resume workflows and an integrated monitoring dashboard. Warm Mistral / Qwen Coder decoding: 31.29 / 30.12 tokens/s; 600/600 successful short requests in direct Ollama endpoint tests (not full workflow benchmarks).</p>
+      <div class="project-links"><a class="btn btn-primary px-3 py-2" href="https://github.com/drsshz/agentfoundry" target="_blank" rel="noopener noreferrer">View GitHub</a><a href="https://github.com/drsshz/agentfoundry/blob/master/docs/images/agentfoundry-grafana.webp" target="_blank" rel="noopener noreferrer">Dashboard</a><a href="https://github.com/drsshz/agentfoundry#apple-m5-max-cpu-benchmarks" target="_blank" rel="noopener noreferrer">Benchmarks</a></div>
+    </div>
+  </article>
+  <article class="featured-project" id="graphfoundry">
+    <a class="project-visual" href="https://github.com/drsshz/graphfoundry" target="_blank" rel="noopener noreferrer">
+      <img src="https://raw.githubusercontent.com/drsshz/graphfoundry/main/assets/grafana-dashboard.webp" alt="GraphFoundry Grafana dashboard showing Ray Serve request, latency, resource and replica metrics" loading="lazy" decoding="async">
+    </a>
+    <div class="project-body">
+      <h3><a href="https://github.com/drsshz/graphfoundry" target="_blank" rel="noopener noreferrer">GraphFoundry</a></h3>
+      <p class="project-subtitle">GraphRAG &amp; elastic distributed inference</p>
+      <p class="project-summary">Built a CPU-first research-paper GraphRAG platform: Ray Data transforms OpenAlex snapshots into a Neo4j citation graph via SeaweedFS and Parquet. Ray Serve retrieves ranked shared-reference evidence and serves grounded SmolLM2 answers through a typed FastAPI API.</p>
+      <ul class="project-tech" aria-label="GraphFoundry technologies"><li>Python</li><li>Ray Data</li><li>Ray Serve</li><li>Neo4j / Cypher</li><li>SeaweedFS</li><li>KubeRay</li><li>Kubernetes</li><li>Prometheus/Grafana</li></ul>
+      <p class="project-evidence"><strong>Validated locally:</strong> curated graph of 301,607 nodes and 547,319 relationships; 6/6 real-model requests completed in a bounded scaling test. Serve replicas and KubeRay workers scaled 1 → 2 → 1; balanced inference across replicas remains unverified.</p>
+      <div class="project-links"><a class="btn btn-primary px-3 py-2" href="https://github.com/drsshz/graphfoundry" target="_blank" rel="noopener noreferrer">View GitHub</a><a href="https://github.com/drsshz/graphfoundry#architecture" target="_blank" rel="noopener noreferrer">Architecture</a><a href="https://github.com/drsshz/graphfoundry#scaling-evidence" target="_blank" rel="noopener noreferrer">Scaling test</a></div>
+    </div>
+  </article>
+</div>
+<h3 class="mb-4">Engineering case studies</h3><div class="row"><div class="col-md-6 d-flex"><article class="portfolio-case w-100"><p class="case-label">Canva · Production AI</p><h3>Distributed generative-AI pipelines</h3><p>Built end-to-end processing and inference workflows using resilient service integrations, Kubernetes JobSets, Ray and vLLM. Focused on operational reliability, throughput and cost.</p></article></div>
 <div class="col-md-6 d-flex"><article class="portfolio-case w-100"><p class="case-label">Torc · Production debugging</p><h3>Athena partitioning redesign</h3><p>Investigated high query latency caused by high-cardinality partitions and an access-pattern mismatch. Built a historical-run metadata inventory and redesigned partitioning around version and calendar intervals.</p></article></div>
 <div class="col-md-6 d-flex"><article class="portfolio-case w-100"><p class="case-label">Bosch · Intelligent optimisation</p><h3>Patented image-quality evaluation</h3><p>Co-invented a distributed optimisation framework for evaluating and tuning computer-vision image quality. Applied numerical and intelligent optimisation methods.</p></article></div>
 <div class="col-md-6 d-flex"><article class="portfolio-case w-100"><p class="case-label">Doctoral research · Forecasting</p><h3>Nonlinear system identification</h3><p>Developed uncertainty-aware Takagi–Sugeno fuzzy models using historical time series, recursive forecasts and interval-valued clustering.</p></article></div>
-<div class="col-md-6 d-flex"><article class="portfolio-case w-100"><p class="case-label">Independent project · Multimodal AI</p><h3>Image and text product matching</h3><p>Built semantic retrieval with CLIP image embeddings, BERT/ONNX text embeddings, Qdrant, FastAPI and NVIDIA Triton. No public source link is provided here.</p></article></div></div><h3 class="mt-4 mb-4">Public GitHub projects</h3>
+<div class="col-md-6 d-flex"><article class="portfolio-case w-100"><p class="case-label">Independent project · Multimodal AI</p><h3>Image and text product matching</h3><p>Built semantic retrieval with CLIP image embeddings, BERT/ONNX text embeddings, Qdrant, FastAPI and NVIDIA Triton. No public source link is provided here.</p></article></div></div><h3 class="mt-4 mb-4">Additional GitHub projects</h3>
 <div class="row d-flex">
-				<div class="col-md-4 d-flex ftco-animate">
-					<div class="blog-entry justify-content-end">
-						<a href="https://github.com/drsshz/agentfoundry" target="_blank" rel="noopener noreferrer"
-							aria-label="View AgentFoundry on GitHub" class="block-20 zoom-effect"
-							style="background-image: url('https://raw.githubusercontent.com/drsshz/agentfoundry/master/docs/images/agentfoundry-workspace.webp');">
-						</a>
-						<div class="text mt-3 float-right d-block">
-							<h3 class="heading"><a href="https://github.com/drsshz/agentfoundry" target="_blank"
-								rel="noopener noreferrer">AgentFoundry</a></h3>
-							<p>Stateful multi-agent workflow orchestration with LangGraph: a Strands Decider 2B
-								intent selector routes requests to Mistral chat, Nomic/Qdrant PDF RAG, or
-								Qwen2.5 Coder via Aider. PostgreSQL checkpoints preserve conversations and
-								resume human-approved coding workflows.</p>
-							<p>The default model runtimes run locally. No accounts or external inference API keys.
-								One command: <code>docker compose up --build -d --wait</code>.
-								Models and resource limits are configurable through <code>.env</code>.</p>
-							<p>Prometheus and Grafana expose routing confidence, workflow and retrieval
-								latency, model loading, prefill/decode throughput, streamed-content timing
-								and API process metrics. A provisioned dashboard starts with the stack.
-								<a href="https://github.com/drsshz/agentfoundry/blob/master/docs/images/agentfoundry-grafana.webp"
-									target="_blank" rel="noopener noreferrer">Runtime dashboard</a> ·
-								<a href="https://github.com/drsshz/agentfoundry/blob/master/docs/images/agentfoundry-workspace.webp"
-									target="_blank" rel="noopener noreferrer">Coding workspace</a>.</p>
-							<p>Benchmarked on Apple M5 Max (48 GB RAM, ARM64 Docker CPU, four inference threads).
-								Warm decode: <strong>31.29 tokens/s</strong> (Mistral) and
-								<strong>30.12 tokens/s</strong> (Qwen Coder), with first streamed content
-								in 35.8–36.3 ms (TTFT proxy). Ollama container peak: 5.30 GiB.</p>
-							<p><strong>600/600 successful requests</strong> across concurrency 1, 2 and 4.
-								Direct Ollama throughput: 14.4–15.4 requests/s for warm,
-								two-output-token requests; at concurrency 4, p95 latency was 284–286 ms.
-								Routing, retrieval and Aider are excluded from these endpoint benchmarks.
-								<a href="https://github.com/drsshz/agentfoundry#apple-m5-max-cpu-benchmarks"
-									target="_blank" rel="noopener noreferrer">Hardware, model profiles and benchmarks</a>.</p>
-						</div>
-					</div>
-				</div>
 				<div class="col-md-4 d-flex ftco-animate">
 					<div class="blog-entry justify-content-end">
 						<a href="https://github.com/drsshz/e2e_fraud_transactions_detection" target="_blank"
